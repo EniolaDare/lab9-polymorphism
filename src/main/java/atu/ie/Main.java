@@ -8,6 +8,9 @@ public class Main {
         service.addProduct(new Software("Video Editor", 80.00, "Annual"));
         service.addProduct(new Product("Notebook", 10.00));
 
+        service.addProduct(new Electronics("Headphones", 100.00, 24));
+        service.addProduct(new Electronics("Microwave", 200.00, 24));
+
         service.displayProducts();
         System.out.printf("Total: %.2f%n", service.calculateTotal());
     }
