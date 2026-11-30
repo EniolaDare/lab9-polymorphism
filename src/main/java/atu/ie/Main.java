@@ -12,6 +12,7 @@ public class Main {
 
         for (Product product : products) {
             System.out.println(product);
+            System.out.printf("Final price: %.2f%n", product.calculatePrice());
         }
     }
 }
