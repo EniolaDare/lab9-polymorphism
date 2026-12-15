@@ -33,3 +33,31 @@ calculatePricee()
 
 ### 5. Why did ProductService not need to change when Electronics was introduced?
 - The ProductService works with type Product, and since Electronics inherits from Product, polymorphism allows Electronics to be handled as if it were a Product.
+
+# LAB 9
+## Reflection Answers
+### 1. What is the difference between extends and implements?
+- extends is used for class inheritance but implements is used to follow contract defined by an interface
+
+### 2. Why is Invoice not a subclass of Product? Why can both Book and Invoice implement Printable?
+- An invoice is not a type of product, it contains information about a transaction, so it would not make sense to model it as a subclass of product
+- They can both implement printable because even though they are different objects they share the same behaviour (able to be printed)
+- They can both implement the same operation outlined in the printable interface (printing)
+
+### 3. Why does Java reject first.calculatePrice() when first is declared as Printable?
+- This is because the declared reference type is Printable which does not define method calculatePrice().
+- Only methods defined by the reference type can be called
+
+### 4. How does the loop in DisplayService select the correct method for each object?
+- Each object in the collection implements the Printable interface that declares getDisplayText()
+- Each class has its own implementation of getDisplayText()
+- When the for loop calls getDisplayText(), the implementation belonging to each object is called
+
+### 5. What error did you observe when you removed the interface method from Invoice, and why?
+- An error: ie.atu.lab9.Invoice is not abstract and does not override abstract method getDisplayText() in ie.atu.lab9.Printable
+- As invoice implements the Printable interface, it must provide its own implementation of the getDisplayText() method
+- It is not an abstract class so it MUST provide an implementation
+
+### 6. Why could you add Customer without modifying DisplayService?
+- Because it implements the Printable interface that is already used by the DisplayService
+- (Polymorphism)
