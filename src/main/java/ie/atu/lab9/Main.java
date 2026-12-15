@@ -10,6 +10,8 @@ public class Main {
         items.add(new Invoice("INV-1001", 75.0));
         items.add(new Book("OOP Explained", 30.00, "Jane Murphy"));
 
+        items.add(new Customer("Eniola Dare", "mail@mail.com"));
+
         DisplayService service = new DisplayService();
         service.displayAll(items);
     }
